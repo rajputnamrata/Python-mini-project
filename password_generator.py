@@ -1,22 +1,16 @@
 
-print("===== SMART CALCULATOR =====")
+import random
+import string
 
-num1 = float(input("Enter first number: "))
-operator = input("Enter operator (+, -, *, /): ")
-num2 = float(input("Enter second number: "))
+print("===== PASSWORD GENERATOR =====")
 
-if operator == "+":
-    result = num1 + num2
-elif operator == "-":
-    result = num1 - num2
-elif operator == "*":
-    result = num1 * num2
-elif operator == "/":
-    if num2 != 0:
-        result = num1 / num2
-    else:
-        result = "Cannot divide by zero"
-else:
-    result = "Invalid operator"
+length = int(input("Enter password length: "))
 
-print("Result:", result)
+characters = string.ascii_letters + string.digits + string.punctuation
+
+password = ""
+
+for i in range(length):
+    password += random.choice(characters)
+
+print("Generated Password:", password)
